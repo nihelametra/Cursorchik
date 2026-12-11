@@ -1,0 +1,9 @@
+Cursorchik helps you reach buttons at the top of the screen with one hand, even on a large phone. Swipe in from the screen edge, aim the cursor, and lift your finger to tap.
+
+• Tap, long-press, drag and drop, and select text.
+• Choose single-tap mode or keep the cursor on screen for several taps in a row.
+• Adjust the cursor’s sensitivity and appearance, choose where the edge triggers sit, and hide them in selected apps.
+• Use quick actions to adjust brightness and volume, open the camera or other apps, take screenshots, show notifications, and lock the screen.
+
+Cursorchik uses Android’s accessibility service to show the cursor over apps and perform the gestures you trigger.
+Cursorchik works offline and stores your settings on your device.

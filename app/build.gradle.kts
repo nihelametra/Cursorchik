@@ -17,8 +17,8 @@ android {
         applicationId = "com.nihelametra.cursorchik"
         minSdk = 30
         targetSdk = 37
-        versionCode = 46
-        versionName = "1.13.0"
+        versionCode = 47
+        versionName = "1.13.1"
         setProperty("archivesBaseName", applicationId + "_v" + versionName)
     }
 
@@ -33,6 +33,11 @@ android {
             applicationIdSuffix = ".debug"
         }
 
+    }
+
+    dependenciesInfo {
+        // F-Droid rejects Google's encrypted dependency metadata in APK signing blocks.
+        includeInApk = false
     }
 
     compileOptions {

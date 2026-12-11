@@ -1,0 +1,3 @@
+• Cursorchik is now open source. Open “About the app” to find the source code.
+• Suggest translations for other languages from the same screen.
+• Small interface improvements.
