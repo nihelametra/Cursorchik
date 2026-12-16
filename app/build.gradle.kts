@@ -12,6 +12,8 @@ plugins {
 android {
     namespace = "com.nihelametra.cursorchik"
     compileSdk = 37
+    // The SDK package for the base Android 17 release is android-37.0.
+    compileSdkMinor = 0
 
     defaultConfig {
         applicationId = "com.nihelametra.cursorchik"
