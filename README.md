@@ -4,10 +4,23 @@ Cursorchik adds a cursor to Android for one-handed use. Swipe inward from an
 edge trigger to move the cursor, then release to tap. It also supports long
 presses, drag and drop, multi-tap sessions, and customizable quick actions.
 
-[Download the signed APK](https://github.com/nihelametra/Cursorchik-app/releases)
+## Download
+
+[![Download the signed APK from GitHub Releases](docs/badges/github.svg)](https://github.com/nihelametra/Cursorchik/releases)
+[![Get Cursorchik on RuStore](docs/badges/rustore.svg)](https://www.rustore.ru/catalog/app/com.nihelametra.cursorchik)
+[![Add Cursorchik to Obtainium](docs/badges/obtainium.svg)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/nihelametra/Cursorchik)
 
 <img src="production/en/hero_1_grain_icons.png" alt="A thumb stretching to reach an icon" width="280">
 <img src="production/en/hero_2_grain_clean.png" alt="Cursorchik reaching the icon with a cursor" width="280">
+
+<details>
+<summary>View UI screenshots</summary>
+
+<img src="production/en/interface-grain-preview-v2.png" alt="Cursorchik home screen with the cursor toggle and menu" width="240">
+<img src="production/en/settings-grain.png" alt="Settings for tap mode, cursor style, size, and acceleration" width="240">
+<img src="production/en/instructions-grain.png" alt="Step-by-step tutorial for a long tap" width="240">
+
+</details>
 
 ## Build and install
 

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="204" height="60" viewBox="0 0 204 60">
+  <title>GET IT ON RuStore</title>
+  <rect x=".75" y=".75" width="202.5" height="58.5" rx="8" fill="black" stroke="#a6a6a6" stroke-width="1.5"/>
+  <svg x="13" y="10" width="40" height="40" viewBox="0 0 256 256">
+    <rect width="256" height="256" rx="60" fill="#2872fa"/>
+    <path fill="white" d="M43 99Q43 82 60 86L90 94V80Q90 63 107 67L136 74V60Q136 44 152 48L201 60Q213 63 213 77V158Q213 174 200 170L176 164L175 102Q175 85 159 80Q167 87 167 98V177Q167 193 154 190L130 184L128 121Q128 105 113 99Q120 106 120 118V197Q120 213 106 209L56 196Q43 193 43 179Z"/>
+  </svg>
+  <g fill="white" font-family="Arial, Helvetica, sans-serif">
+    <text x="65" y="20" font-size="13">GET IT ON</text>
+    <text x="64" y="46" font-size="28" font-weight="bold">RuStore</text>
+  </g>
+</svg>
