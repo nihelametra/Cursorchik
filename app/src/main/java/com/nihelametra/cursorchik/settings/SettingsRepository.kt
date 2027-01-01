@@ -42,6 +42,14 @@ internal object SettingsRepository {
         }
     }
 
+    fun setExcludedApps(context: Context, packages: Set<String>) {
+        SettingsState.excludedApps.value = packages
+        val appContext = context.applicationContext
+        preferenceScope.launch {
+            write(appContext, SettingsKeys.EXCLUDED_APPS, packages)
+        }
+    }
+
     fun setTriggersEnabled(context: Context, enabled: Boolean) {
         SettingsState.triggersWereAdded.value = enabled
         val appContext = context.applicationContext
