@@ -12,6 +12,7 @@ import com.nihelametra.cursorchik.settings.SettingsKeys.ABOVE_LEFT_ACTION
 import com.nihelametra.cursorchik.settings.SettingsKeys.ABOVE_RIGHT_ACTION
 import com.nihelametra.cursorchik.settings.SettingsKeys.BELOW_LEFT_ACTION
 import com.nihelametra.cursorchik.settings.SettingsKeys.BELOW_RIGHT_ACTION
+import com.nihelametra.cursorchik.settings.SettingsKeys.ASSISTANT_ACTION
 import com.nihelametra.cursorchik.settings.SettingsRepository
 import com.nihelametra.cursorchik.settings.SettingsState
 import com.nihelametra.cursorchik.ui.settings.SettingsScreen
@@ -39,6 +40,7 @@ class SettingsActivity : ComponentActivity() {
                         BELOW_LEFT_ACTION -> SettingsState.belowLeftAction.intValue = BRIGHTNESS
                         ABOVE_RIGHT_ACTION -> SettingsState.aboveRightAction.intValue = BRIGHTNESS
                         BELOW_RIGHT_ACTION -> SettingsState.belowRightAction.intValue = BRIGHTNESS
+                        ASSISTANT_ACTION -> SettingsState.assistantAction.intValue = BRIGHTNESS
                     }
                 }
             }

@@ -119,6 +119,7 @@ private fun PackageListScreen(
     val target = when (repoKeyName) {
         SettingsKeys.BELOW_LEFT_PACKAGE.name -> SettingsKeys.BELOW_LEFT_PACKAGE to SettingsState.belowLeftPackage
         SettingsKeys.BELOW_RIGHT_PACKAGE.name -> SettingsKeys.BELOW_RIGHT_PACKAGE to SettingsState.belowRightPackage
+        SettingsKeys.ASSISTANT_PACKAGE.name -> SettingsKeys.ASSISTANT_PACKAGE to SettingsState.assistantPackage
         SettingsKeys.ABOVE_LEFT_PACKAGE.name -> SettingsKeys.ABOVE_LEFT_PACKAGE to SettingsState.aboveLeftPackage
         SettingsKeys.ABOVE_RIGHT_PACKAGE.name -> SettingsKeys.ABOVE_RIGHT_PACKAGE to SettingsState.aboveRightPackage
         else -> null

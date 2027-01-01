@@ -315,6 +315,16 @@ class Cursorchik : AccessibilityService() {
                     updatePointerAppearance()
                 }
             }
+            launch {
+                ServiceSignals.assistantRequests.collect {
+                    if (!keyguardManager.isKeyguardLocked && !triggerInteractionActive) {
+                        performGlobalOrCustomAction(
+                            SettingsState.assistantAction.intValue,
+                            SettingsState.assistantPackage.value
+                        )
+                    }
+                }
+            }
             launch { ServiceSignals.triggersUpdated.collect { updateTriggers() } }
             launch { ServiceSignals.mockTriggersUpdated.collect { mockTriggers.forEach { it.invalidate() } } }
             launch {

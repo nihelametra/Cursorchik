@@ -125,4 +125,14 @@
     <string name="brightness_permission_required">Для настройки яркости разрешите изменение системных настроек</string>
     <string name="search_apps">Поиск приложений</string>
     <string name="no_matching_apps">Приложения не найдены</string>
+    <string name="assistant_gesture">Жест ассистента</string>
+    <string name="assistant_gesture_info">Назначьте Курсорчик ассистентом по умолчанию. В настройках Android включите навигацию жестами и вызов ассистента свайпом. Проведите по диагонали от любого нижнего угла к центру экрана.</string>
+    <string name="assistant_limits">Курсорчик заменяет обычного ассистента. Оба угла запускают одно действие. Другие способы вызова ассистента, например удержание кнопки питания, тоже могут его запустить.\n\nДействие работает только на разблокированном телефоне при активных триггерах. В приложениях из списка исключений оно недоступно. Некоторые телефоны не поддерживают свайп из угла.</string>
+    <string name="assistant_default">Курсорчик — ассистент по умолчанию</string>
+    <string name="assistant_inactive">Действие недоступно · Курсорчик не выбран ассистентом по умолчанию</string>
+    <string name="assistant_not_default">Курсорчик не выбран ассистентом по умолчанию</string>
+    <string name="show_assistant_details">Показать настройку и ограничения</string>
+    <string name="hide_assistant_details">Скрыть настройку и ограничения</string>
+    <string name="set_assistant">Назначить ассистентом по умолчанию</string>
+    <string name="change_assistant">Сменить ассистента по умолчанию</string>
 </resources>

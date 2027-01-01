@@ -87,12 +87,14 @@ internal object SettingsRepository {
         SettingsState.useWithKeyboard.value = read(context, SettingsKeys.USE_WITH_KEYBOARD, SettingsState.useWithKeyboard.value).first()
         SettingsState.belowLeftAction.value = read(context, SettingsKeys.BELOW_LEFT_ACTION, SettingsState.belowLeftAction.value).first()
         SettingsState.belowRightAction.value = read(context, SettingsKeys.BELOW_RIGHT_ACTION, SettingsState.belowRightAction.value).first()
+        SettingsState.assistantAction.intValue = read(context, SettingsKeys.ASSISTANT_ACTION, SettingsState.assistantAction.intValue).first()
         SettingsState.aboveLeftAction.value = read(context, SettingsKeys.ABOVE_LEFT_ACTION, SettingsState.aboveLeftAction.value).first()
         SettingsState.aboveRightAction.value = read(context, SettingsKeys.ABOVE_RIGHT_ACTION, SettingsState.aboveRightAction.value).first()
         SettingsState.excludedApps.value = read(context, SettingsKeys.EXCLUDED_APPS, SettingsState.excludedApps.value).first()
 
         SettingsState.belowLeftPackage.value = read(context, SettingsKeys.BELOW_LEFT_PACKAGE, SettingsState.belowLeftPackage.value).first()
         SettingsState.belowRightPackage.value = read(context, SettingsKeys.BELOW_RIGHT_PACKAGE, SettingsState.belowRightPackage.value).first()
+        SettingsState.assistantPackage.value = read(context, SettingsKeys.ASSISTANT_PACKAGE, SettingsState.assistantPackage.value).first()
         SettingsState.aboveLeftPackage.value = read(context, SettingsKeys.ABOVE_LEFT_PACKAGE, SettingsState.aboveLeftPackage.value).first()
         SettingsState.aboveRightPackage.value = read(context, SettingsKeys.ABOVE_RIGHT_PACKAGE, SettingsState.aboveRightPackage.value).first()
 
@@ -135,11 +137,13 @@ internal object SettingsRepository {
             SettingsKeys.USE_WITH_KEYBOARD.name,
             SettingsKeys.BELOW_LEFT_ACTION.name,
             SettingsKeys.BELOW_RIGHT_ACTION.name,
+            SettingsKeys.ASSISTANT_ACTION.name,
             SettingsKeys.ABOVE_LEFT_ACTION.name,
             SettingsKeys.ABOVE_RIGHT_ACTION.name,
             SettingsKeys.EXCLUDED_APPS.name,
             SettingsKeys.BELOW_LEFT_PACKAGE.name,
             SettingsKeys.BELOW_RIGHT_PACKAGE.name,
+            SettingsKeys.ASSISTANT_PACKAGE.name,
             SettingsKeys.ABOVE_LEFT_PACKAGE.name,
             SettingsKeys.ABOVE_RIGHT_PACKAGE.name,
             SettingsKeys.TRIGGERS_WERE_ADDED.name,
