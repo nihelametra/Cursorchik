@@ -37,11 +37,6 @@ android {
 
     }
 
-    dependenciesInfo {
-        // F-Droid rejects Google's encrypted dependency metadata in APK signing blocks.
-        includeInApk = false
-    }
-
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
