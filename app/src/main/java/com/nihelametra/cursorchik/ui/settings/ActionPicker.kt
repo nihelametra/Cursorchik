@@ -294,19 +294,22 @@ fun ActionsDialogMenu(
                                 }
                             }
                             if (actionItem == LOCK_SCREEN_CUSTOM) {
+                                val lockSelected = selectedAction == LOCK_SCREEN_CUSTOM
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .toggleable(
                                             value = SettingsState.lockScreenFade.value,
+                                            enabled = lockSelected,
                                             role = Role.Checkbox,
                                             onValueChange = { SettingsRepository.setLockScreenFade(context, it) }
                                         )
-                                        .padding(start = 12.dp, end = 12.dp, bottom = 8.dp),
+                                        .padding(start = 40.dp, end = 12.dp, bottom = 8.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Checkbox(
                                         checked = SettingsState.lockScreenFade.value,
+                                        enabled = lockSelected,
                                         onCheckedChange = null
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
@@ -314,7 +317,8 @@ fun ActionsDialogMenu(
                                         text = stringResource(R.string.lock_screen_fade_info),
                                         modifier = Modifier.weight(1f),
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.outline
+                                        color = if (lockSelected) MaterialTheme.colorScheme.outline
+                                        else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
                                     )
                                 }
                             }
