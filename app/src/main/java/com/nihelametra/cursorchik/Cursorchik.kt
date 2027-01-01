@@ -433,7 +433,14 @@ class Cursorchik : AccessibilityService() {
             it.isEnabled = active
             if (active && it.parent == null) {
                 it.visibility = View.GONE
-                windowManager.addView(it, it.layoutParams)
+                try {
+                    windowManager.addView(it, it.layoutParams)
+                } catch (error: WindowManager.BadTokenException) {
+                    // A disconnect can invalidate the token before onUnbind runs.
+                    Log.w("Cursorchik", "Cannot attach triggers with a stale service token", error)
+                    setTriggersActive(false)
+                    return
+                }
             }
             it.visibility = if (active) View.VISIBLE else View.GONE
             if (becomingActive) animateTriggersAlpha(it)
@@ -970,6 +977,12 @@ class Cursorchik : AccessibilityService() {
 
     private fun animateTriggersAlpha(trigger: View) {
         ValueAnimator.ofInt(triggerTransparency.intValue, 255).apply {
+            doOnEnd {
+                // With animations disabled Android skips the reverse pass.
+                leftTriggerAlpha = triggerTransparency.intValue
+                rightTriggerAlpha = triggerTransparency.intValue
+                trigger.invalidate()
+            }
             this.duration = TRIGGER_ANIMATION_DURATION
             repeatMode = ValueAnimator.REVERSE
             interpolator = DecelerateInterpolator()
