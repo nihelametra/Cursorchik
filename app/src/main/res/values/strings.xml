@@ -126,7 +126,9 @@
     <string name="search_apps">Search apps</string>
     <string name="no_matching_apps">No matching apps</string>
     <string name="assistant_gesture">Assistant gesture</string>
-    <string name="assistant_gesture_info">Set Cursorchik as your default assistant, then enable gesture navigation and the assistant swipe in Android settings. Swipe diagonally inward from either bottom corner.</string>
+    <string name="assistant_gesture_info">Set Cursorchik as your default assistant. To run your action, swipe diagonally inward from either bottom corner.</string>
+    <string name="assistant_swipe_setup">In Settings, open System → Navigation mode. Select Gesture navigation, tap its gear, then turn on “Swipe to invoke assistant”. If the menus differ, search Settings for “navigation mode”.</string>
+    <string name="open_navigation_settings">Open navigation settings</string>
     <string name="assistant_limits">Cursorchik replaces your usual assistant. Both corners share one action. Other assistant shortcuts, such as holding the power button, may also run it.\n\nThe action only works while your phone is unlocked and Cursorchik triggers are active. It won’t run in excluded apps. Some phones don’t support the corner swipe.</string>
     <string name="assistant_default">Cursorchik is the default assistant</string>
     <string name="assistant_inactive">Action paused · Cursorchik is not the default assistant</string>

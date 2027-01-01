@@ -4,6 +4,7 @@ package com.nihelametra.cursorchik.ui.settings
 
 import android.app.role.RoleManager
 import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
 import android.provider.Settings
 import androidx.compose.animation.AnimatedVisibility
@@ -223,26 +224,50 @@ private fun AssistantSettings() {
         SettingsCard(position = CardPosition.Bottom) {
             Text(stringResource(R.string.assistant_gesture_info), style = MaterialTheme.typography.bodyMedium)
             Spacer(Modifier.height(12.dp))
-            Text(stringResource(R.string.assistant_limits), style = MaterialTheme.typography.bodySmall)
+            FilledTonalButton(
+                modifier = Modifier.align(Alignment.CenterHorizontally),
+                colors = appTonalButtonColors(),
+                onClick = {
+                    context.openAssistantSettings(
+                        Intent(Settings.ACTION_VOICE_INPUT_SETTINGS),
+                        Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
+                    )
+                }
+            ) {
+                Text(stringResource(if (isAssistant) R.string.change_assistant else R.string.set_assistant))
+            }
+            Spacer(Modifier.height(16.dp))
+            Text(stringResource(R.string.assistant_swipe_setup), style = MaterialTheme.typography.bodyMedium)
             Spacer(Modifier.height(12.dp))
             FilledTonalButton(
                 modifier = Modifier.align(Alignment.CenterHorizontally),
                 colors = appTonalButtonColors(),
                 onClick = {
-                    try {
-                        context.startActivity(Intent(Settings.ACTION_VOICE_INPUT_SETTINGS))
-                    } catch (_: ActivityNotFoundException) {
-                        try {
-                            context.startActivity(Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS))
-                        } catch (_: ActivityNotFoundException) {
-                            context.startActivity(Intent(Settings.ACTION_SETTINGS))
-                        }
-                    }
+                    // This Settings shortcut is available on AOSP but varies by manufacturer.
+                    context.openAssistantSettings(
+                        Intent("com.android.settings.NAVIGATION_MODE_SETTINGS").setPackage("com.android.settings")
+                    )
                 }
             ) {
-                Text(stringResource(if (isAssistant) R.string.change_assistant else R.string.set_assistant))
+                Text(stringResource(R.string.open_navigation_settings))
             }
+            Spacer(Modifier.height(16.dp))
+            Text(stringResource(R.string.assistant_limits), style = MaterialTheme.typography.bodySmall)
         }
     }
     Spacer(Modifier.height(12.dp))
+}
+
+private fun Context.openAssistantSettings(vararg screens: Intent) {
+    for (screen in screens) {
+        try {
+            startActivity(screen)
+            return
+        } catch (_: ActivityNotFoundException) {
+            continue
+        } catch (_: SecurityException) {
+            continue
+        }
+    }
+    startActivity(Intent(Settings.ACTION_SETTINGS))
 }
