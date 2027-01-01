@@ -122,4 +122,5 @@
     <string name="multi_tap_timeout">Таймер бездействия</string>
     <string name="multi_tap_timeout_disabled">Отключён. Курсор остаётся на экране, пока вы не выведете его за край.</string>
     <string name="multi_tap_timeout_seconds">Скрывать курсор и сенсорный слой после %1$d сек. бездействия.</string>
+    <string name="brightness_permission_required">Для настройки яркости разрешите изменение системных настроек</string>
 </resources>

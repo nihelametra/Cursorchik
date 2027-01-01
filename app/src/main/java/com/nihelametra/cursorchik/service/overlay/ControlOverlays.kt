@@ -148,11 +148,15 @@ internal class ControlOverlays(private val context: Context, private val windowM
         )
         val newBrightness = (initialBrightness + (deltaY.toInt() / 3)).coerceIn(1, 255)
         if (newBrightness != currentBrightness) {
-            Settings.System.putInt(
-                context.contentResolver,
-                Settings.System.SCREEN_BRIGHTNESS,
-                newBrightness
-            )
+            // Permission can be revoked while the overlay is open.
+            if (!Settings.System.canWrite(context)) return currentBrightness
+            try {
+                if (!Settings.System.putInt(context.contentResolver, Settings.System.SCREEN_BRIGHTNESS, newBrightness)) {
+                    return currentBrightness
+                }
+            } catch (_: SecurityException) {
+                return currentBrightness
+            }
         }
         return newBrightness
     }

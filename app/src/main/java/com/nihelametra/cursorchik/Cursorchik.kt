@@ -24,6 +24,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import android.provider.MediaStore
+import android.provider.Settings
 import android.service.quicksettings.TileService.requestListeningState
 import android.util.Log
 import android.view.Gravity
@@ -35,6 +36,7 @@ import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityWindowInfo
 import android.view.animation.DecelerateInterpolator
 import android.view.animation.LinearInterpolator
+import android.widget.Toast
 import androidx.compose.runtime.snapshotFlow
 import androidx.core.animation.doOnEnd
 import androidx.core.content.ContextCompat
@@ -1111,6 +1113,10 @@ class Cursorchik : AccessibilityService() {
             }
 
             BRIGHTNESS -> {
+                if (!Settings.System.canWrite(this)) {
+                    Toast.makeText(this, R.string.brightness_permission_required, Toast.LENGTH_SHORT).show()
+                    return
+                }
                 val brightnessOverlay = controlOverlays.createBrightnessControlOverlay()
                 windowManager.addView(brightnessOverlay, brightnessOverlay.layoutParams)
             }

@@ -122,4 +122,5 @@
     <string name="multi_tap_timeout">Inactivity timer</string>
     <string name="multi_tap_timeout_disabled">Disabled. The cursor stays on screen until moved off-screen.</string>
     <string name="multi_tap_timeout_seconds">Hide the cursor and touch layer after %1$d seconds of inactivity.</string>
+    <string name="brightness_permission_required">Allow “Modify system settings” to adjust brightness</string>
 </resources>
